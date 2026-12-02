@@ -87,10 +87,15 @@ def score(candidate):
 
 
 def pick():
-    """Highest-scoring candidate that passes the gate."""
+    """Highest-scoring candidate that passes the gate.
+
+    On an exact score tie the shorter text wins: the brief's own
+    tie-break favours the smaller entry, so a shorter line that
+    scores the same is strictly better.
+    """
     ranked = sorted(
         (c for c in CANDIDATES if passes_gate(c[0])),
-        key=score,
+        key=lambda c: (score(c), -len(c[0])),
         reverse=True,
     )
     if not ranked:
